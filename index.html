@@ -33,7 +33,8 @@ header h1 span{color:#f4a6a6;font-size:.7em;vertical-align:.1em}
 .pill{display:inline-block;margin-top:8px;padding:5px 16px;border-radius:99px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:17px}
 .hbtn{position:absolute;right:max(3vw,10px);top:calc(env(safe-area-inset-top,0px) + 14px);background:none;border:0;color:#fff;opacity:.8;width:44px;height:44px;border-radius:12px;cursor:pointer}
 [hidden]{display:none!important}
-.inst{right:auto;left:max(3vw,10px)}
+.inst{right:auto;left:max(3vw,10px);top:calc(env(safe-area-inset-top,0px) + 28px)}
+.ver{position:absolute;left:max(3vw,12px);top:calc(env(safe-area-inset-top,0px) + 6px);font-size:12px;font-weight:800;opacity:.75;letter-spacing:.02em}
 .hbtn:hover{opacity:1;background:rgba(0,0,0,.15)}
 main{max-width:560px;margin:0 auto;padding:18px max(5vw,16px,env(safe-area-inset-left,0px)) 24px}
 h2{font-size:18px;margin:22px 4px 10px;font-weight:800}
@@ -120,6 +121,7 @@ nav svg{width:24px;height:24px}
 <body>
 
 <header>
+  <span class="ver" id="ver">v1.2</span>
   <h1><span>❄</span> Juleplanleggeren <span>❄</span></h1>
   <div class="pill" id="count">…</div>
   <button class="hbtn inst" id="instBtn" aria-label="Installer på telefonen" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></button>
