@@ -1,5 +1,5 @@
 // Nettverk først, cache som reserve (virker offline etter første besøk)
-const C='jul-v1.2';
+const C='jul-v1.3';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

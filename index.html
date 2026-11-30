@@ -70,7 +70,22 @@ h2{font-size:18px;margin:22px 4px 10px;font-weight:800}
 .bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--green)}
 .pcard{margin-bottom:12px}
-.phead{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;font-size:18px;margin-bottom:4px}
+.phead{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:18px;margin:-4px 0 4px;min-height:40px;user-select:none}
+.phead b{flex:1}
+.chev{display:grid;place-items:center;color:var(--mute);transition:transform .15s}
+.chev svg{width:18px;height:18px}
+.pcard:not(.shut) .chev{transform:rotate(90deg)}
+.pcard.shut .pbody{display:none}
+.pcard.shut .phead{margin-bottom:-4px}
+.ped{margin:0 -8px 0 0;width:36px;height:36px}
+.pst{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:light-dark(#f1f1ef,#2a2524);color:var(--mute)}
+.pst.planlagt{background:var(--redsoft);color:var(--red2)}
+.pst.kjopt{background:light-dark(#fff3c4,#3a3010);color:light-dark(#8a5a00,#f0c766)}
+.pst.pakket{background:light-dark(#dcf7e6,#173323);color:var(--green)}
+.pcard{border-left:4px solid var(--line)}
+.pcard:has(.pst.planlagt){border-left-color:var(--red2)}
+.pcard:has(.pst.kjopt){border-left-color:#e0b020}
+.pcard:has(.pst.pakket){border-left-color:var(--green)}
 .gift{border-top:1px solid var(--line);padding:10px 0 4px}
 .gtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;cursor:pointer;margin-bottom:8px}
 .ibtn{background:none;border:0;color:var(--mute);opacity:.6;cursor:pointer;width:36px;height:36px;margin:-8px -8px 0 0;flex:none;border-radius:10px}
@@ -121,7 +136,7 @@ nav svg{width:24px;height:24px}
 <body>
 
 <header>
-  <span class="ver" id="ver">v1.2</span>
+  <span class="ver" id="ver">v1.3</span>
   <h1><span>❄</span> Juleplanleggeren <span>❄</span></h1>
   <div class="pill" id="count">…</div>
   <button class="hbtn inst" id="instBtn" aria-label="Installer på telefonen" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></button>
@@ -184,6 +199,8 @@ const IC={
   task:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
   trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
   check:'<path d="M5 12l5 5 9-10"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  pen:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
   pkg:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/>'};
@@ -221,8 +238,12 @@ function viewGaver(){
   const without=S.people.filter(p=>!G.some(g=>g.pid===p.id)).length;
   const head=`<div class="sum"><div><span>Personer</span><b>${S.people.length}</b><span>${without?without+' uten gave':'alle har gave'}</span></div><div><span>Kjøpt</span><b>${nk}/${G.length}</b><div class="bar"><i style="width:${G.length?nk/G.length*100:0}%"></i></div></div><div><span>Budsjett</span><b>${kr(tot)}</b><span>${np} pakket</span></div></div>`;
   const ppl=[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'nb'));
-  return sampleNote()+head+ppl.map(p=>{const gs=G.filter(g=>g.pid===p.id);const sum=gs.reduce((a,g)=>a+(+g.price||0),0);
-    return `<div class="card pcard"><div class="phead" data-edit="people" data-id="${p.id}"><b>${esc(p.name)}</b>${sum?`<span class="price">${kr(sum)}</span>`:''}</div>${gs.length?gs.map(g=>{const st=ST[g.status]||ST.planlagt;return `<div class="gift"><div class="gtop" data-edit="gifts" data-id="${g.id}"><span>${esc(g.idea)}${g.price?` <span class="price">· ${kr(g.price)}</span>`:''}</span><button class="ibtn" data-delg="${g.id}" aria-label="Slett gave">${svg(IC.trash)}</button></div><button class="status ${g.status||'planlagt'}" data-status="${g.id}"><span>Status: ${st[0]}</span>${svg(IC[st[1]])}</button></div>`}).join(''):'<div class="muted" style="font-style:italic;padding:4px 0">Ingen gave ennå</div>'}<button class="linkbtn addg" data-addgift="${p.id}">+ Legg til gave</button></div>`}).join('');
+  const allShut=S.people.every(p=>p.collapsed);
+  return sampleNote()+head+`<div style="text-align:right;margin:-6px 0 6px"><button class="linkbtn" data-act="foldAll">${allShut?'Vis alle gaver':'Skjul alle gaver'}</button></div>`+ppl.map(p=>{const gs=G.filter(g=>g.pid===p.id);const sum=gs.reduce((a,g)=>a+(+g.price||0),0);
+    const nP=gs.filter(g=>g.status==='pakket').length,nK=gs.filter(g=>g.status!=='planlagt').length;
+    const lvl=!gs.length?['none','Ingen gave']:nP===gs.length?['pakket','Alt pakket']:nK===gs.length?['kjopt','Alt kjøpt']:['planlagt',nK+'/'+gs.length+' kjøpt'];
+    const shut=!!p.collapsed;
+    return `<div class="card pcard${shut?' shut':''}"><div class="phead" data-fold="${p.id}" role="button" aria-expanded="${!shut}"><span class="chev">${svg(IC.chev)}</span><b>${esc(p.name)}</b><span class="pst ${lvl[0]}">${lvl[1]}</span>${sum?`<span class="price">${kr(sum)}</span>`:''}<button class="ibtn ped" data-edit="people" data-id="${p.id}" aria-label="Endre navn">${svg(IC.pen)}</button></div><div class="pbody">${gs.length?gs.map(g=>{const st=ST[g.status]||ST.planlagt;return `<div class="gift"><div class="gtop" data-edit="gifts" data-id="${g.id}"><span>${esc(g.idea)}${g.price?` <span class="price">· ${kr(g.price)}</span>`:''}</span><button class="ibtn" data-delg="${g.id}" aria-label="Slett gave">${svg(IC.trash)}</button></div><button class="status ${g.status||'planlagt'}" data-status="${g.id}"><span>Status: ${st[0]}</span>${svg(IC[st[1]])}</button></div>`}).join(''):'<div class="muted" style="font-style:italic;padding:4px 0">Ingen gave ennå</div>'}<button class="linkbtn addg" data-addgift="${p.id}">+ Legg til gave</button></div></div>`}).join('');
 }
 
 function viewOppg(){
@@ -288,6 +309,7 @@ function openSheet(kind,id,preset){
       if(!p){p={id:uid(),name:r.who};S.people.push(p)}
       r.pid=p.id;delete r.who}
     if(kind==='people'&&!existing&&S.people.some(x=>x.name.toLowerCase()===r.name.toLowerCase())){close();return}
+    if(existing&&kind==='people')r.collapsed=existing.collapsed;
     if(existing)S[kind]=S[kind].map(x=>x.id===id?r:x);else S[kind].push(r);
     close();save()};
   setTimeout(()=>{const f=frm.querySelector('input:not([type=checkbox])');if(f&&!existing)f.focus()},50);
@@ -310,10 +332,12 @@ document.addEventListener('click',e=>{
   const dl=t.closest('[data-del]');if(dl){S[dl.dataset.del]=S[dl.dataset.del].filter(x=>x.id!==dl.dataset.id);save();return}
   const stb=t.closest('[data-status]');if(stb){const g=S.gifts.find(x=>x.id===stb.dataset.status);if(g){g.status=NEXT[g.status]||'kjopt';save()}return}
   const dg=t.closest('[data-delg]');if(dg){if(dg.classList.contains('sure')){S.gifts=S.gifts.filter(x=>x.id!==dg.dataset.delg);save()}else{document.querySelectorAll('.ibtn.sure').forEach(x=>x.classList.remove('sure'));dg.classList.add('sure');dg.setAttribute('aria-label','Trykk igjen for å slette')}return}
+  const fo=t.closest('[data-fold]');if(fo&&!t.closest('[data-edit]')){const p=S.people.find(x=>x.id===fo.dataset.fold);if(p){p.collapsed=!p.collapsed;save()}return}
   const ag=t.closest('[data-addgift]');if(ag){openSheet('gifts',null,{pid:ag.dataset.addgift});return}
   const tg=t.closest('[data-tog]');if(tg&&(t.matches('.chk')||tg.dataset.tog==='shop')){const it=S[tg.dataset.tog].find(x=>x.id===tg.dataset.id);if(it){it.done=!it.done;save()}return}
   const ac=t.closest('[data-act]');
   if(ac&&ac.dataset.act==='clear'){S=blank();save();return}
+  if(ac&&ac.dataset.act==='foldAll'){const v=!S.people.every(p=>p.collapsed);S.people.forEach(p=>p.collapsed=v);save();return}
   if(ac&&ac.dataset.act==='clearShop'){S.shop=S.shop.filter(s=>!s.done);save();return}
   const ed=t.closest('[data-edit]');if(ed&&!t.closest('#sheetHost')){openSheet(ed.dataset.edit,ed.dataset.id);return}
 });
