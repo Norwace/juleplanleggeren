@@ -78,14 +78,19 @@ h2{font-size:18px;margin:22px 4px 10px;font-weight:800}
 .pcard.shut .pbody{display:none}
 .pcard.shut .phead{margin-bottom:-4px}
 .ped{margin:0 -8px 0 0;width:36px;height:36px}
-.pst{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap;background:light-dark(#f1f1ef,#2a2524);color:var(--mute)}
-.pst.planlagt{background:var(--redsoft);color:var(--red2)}
-.pst.kjopt{background:light-dark(#fff3c4,#3a3010);color:light-dark(#8a5a00,#f0c766)}
-.pst.pakket{background:light-dark(#dcf7e6,#173323);color:var(--green)}
+.pst{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.pst.none{background:var(--red);color:#fff}
+.pst.planlagt{background:light-dark(#ffe3c7,#4a2a0c);color:light-dark(#b45309,#ffb066)}
+.pst.kjopt{background:light-dark(#dbeeff,#14304a);color:light-dark(#1f5f99,#8cc8ff)}
+.pst.pakket{background:var(--green);color:#fff}
 .pcard{border-left:4px solid var(--line)}
-.pcard:has(.pst.planlagt){border-left-color:var(--red2)}
-.pcard:has(.pst.kjopt){border-left-color:#e0b020}
-.pcard:has(.pst.pakket){border-left-color:var(--green)}
+.pcard:has(.pst.none){border-left-color:var(--red)}
+.pcard:has(.pst.planlagt){border-left-color:#f07c12}
+.pcard:has(.pst.kjopt){border-left-color:#5aa9f0}
+.pcard.cane{border:0;padding:14px;background:repeating-linear-gradient(-45deg,#c62828 0 14px,#fff 14px 28px)}
+.cane .phead,.cane .pbody{background:var(--card);border-radius:10px;padding:4px 12px}
+.cane .phead{margin:0}
+.cane .pbody{margin-top:6px;padding-bottom:8px}
 .gift{border-top:1px solid var(--line);padding:10px 0 4px}
 .gtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;cursor:pointer;margin-bottom:8px}
 .ibtn{background:none;border:0;color:var(--mute);opacity:.6;cursor:pointer;width:36px;height:36px;margin:-8px -8px 0 0;flex:none;border-radius:10px}
@@ -93,7 +98,7 @@ h2{font-size:18px;margin:22px 4px 10px;font-weight:800}
 .ibtn.sure{opacity:1;color:#fff;background:var(--red)}
 .status{width:100%;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px;background:light-dark(#f1f1ef,#2a2524);color:light-dark(#555,#cfc6c2)}
 .status svg{width:18px;height:18px}
-.status.kjopt{background:light-dark(#fff3c4,#3a3010);color:light-dark(#8a5a00,#f0c766)}
+.status.kjopt{background:light-dark(#dbeeff,#14304a);color:light-dark(#1f5f99,#8cc8ff)}
 .status.pakket{background:light-dark(#dcf7e6,#173323);color:var(--green)}
 .addg{text-decoration:none;color:var(--red2);padding:8px 0 0}
 .who{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 6px;font-weight:800}
@@ -136,7 +141,7 @@ nav svg{width:24px;height:24px}
 <body>
 
 <header>
-  <span class="ver" id="ver">v1.3</span>
+  <span class="ver" id="ver">v1.4</span>
   <h1><span>❄</span> Juleplanleggeren <span>❄</span></h1>
   <div class="pill" id="count">…</div>
   <button class="hbtn inst" id="instBtn" aria-label="Installer på telefonen" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 7v7M9 11l3 3 3-3M10 18h4"/></svg></button>
@@ -243,7 +248,7 @@ function viewGaver(){
     const nP=gs.filter(g=>g.status==='pakket').length,nK=gs.filter(g=>g.status!=='planlagt').length;
     const lvl=!gs.length?['none','Ingen gave']:nP===gs.length?['pakket','Alt pakket']:nK===gs.length?['kjopt','Alt kjøpt']:['planlagt',nK+'/'+gs.length+' kjøpt'];
     const shut=!!p.collapsed;
-    return `<div class="card pcard${shut?' shut':''}"><div class="phead" data-fold="${p.id}" role="button" aria-expanded="${!shut}"><span class="chev">${svg(IC.chev)}</span><b>${esc(p.name)}</b><span class="pst ${lvl[0]}">${lvl[1]}</span>${sum?`<span class="price">${kr(sum)}</span>`:''}<button class="ibtn ped" data-edit="people" data-id="${p.id}" aria-label="Endre navn">${svg(IC.pen)}</button></div><div class="pbody">${gs.length?gs.map(g=>{const st=ST[g.status]||ST.planlagt;return `<div class="gift"><div class="gtop" data-edit="gifts" data-id="${g.id}"><span>${esc(g.idea)}${g.price?` <span class="price">· ${kr(g.price)}</span>`:''}</span><button class="ibtn" data-delg="${g.id}" aria-label="Slett gave">${svg(IC.trash)}</button></div><button class="status ${g.status||'planlagt'}" data-status="${g.id}"><span>Status: ${st[0]}</span>${svg(IC[st[1]])}</button></div>`}).join(''):'<div class="muted" style="font-style:italic;padding:4px 0">Ingen gave ennå</div>'}<button class="linkbtn addg" data-addgift="${p.id}">+ Legg til gave</button></div></div>`}).join('');
+    return `<div class="card pcard${shut?' shut':''}${lvl[0]==='pakket'?' cane':''}"><div class="phead" data-fold="${p.id}" role="button" aria-expanded="${!shut}"><span class="chev">${svg(IC.chev)}</span><b>${esc(p.name)}</b><span class="pst ${lvl[0]}">${lvl[1]}</span>${sum?`<span class="price">${kr(sum)}</span>`:''}<button class="ibtn ped" data-edit="people" data-id="${p.id}" aria-label="Endre navn">${svg(IC.pen)}</button></div><div class="pbody">${gs.length?gs.map(g=>{const st=ST[g.status]||ST.planlagt;return `<div class="gift"><div class="gtop" data-edit="gifts" data-id="${g.id}"><span>${esc(g.idea)}${g.price?` <span class="price">· ${kr(g.price)}</span>`:''}</span><button class="ibtn" data-delg="${g.id}" aria-label="Slett gave">${svg(IC.trash)}</button></div><button class="status ${g.status||'planlagt'}" data-status="${g.id}"><span>Status: ${st[0]}</span>${svg(IC[st[1]])}</button></div>`}).join(''):'<div class="muted" style="font-style:italic;padding:4px 0">Ingen gave ennå</div>'}<button class="linkbtn addg" data-addgift="${p.id}">+ Legg til gave</button></div></div>`}).join('');
 }
 
 function viewOppg(){
