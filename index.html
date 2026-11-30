@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b71c1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jul">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23b71c1c%22/%3E%3Ctext x=%2250%22 y=%2272%22 font-size=%2264%22 text-anchor=%22middle%22 fill=%22white%22%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<title>Juleplanleggeren</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, festive but practical
+   IDEA Simens eget utkast: rød juleheader med nedtelling, kort på lys bunn, bunnmeny
+   PICTURE tidslinjen selv: dager med store datoer og hendelser hengende under
+   COLOUR lys bunn, julerød #b71c1c, grønn #2e7d4f for ferdig, gull for pris/budsjett
+   TYPE Mountains of Christmas (tittel) + Nunito
+   LAYOUT én kolonne maks 560px, sticky bunnmeny, rød + nede til høyre */
+:root{color-scheme:light dark;--bg:light-dark(#f8f7f4,#141110);--card:light-dark(#fff,#1f1a19);--ink:light-dark(#1d1716,#f2ece9);--mute:light-dark(#857a77,#a3958f);--line:light-dark(#efe4e2,#352c2a);--red:#b71c1c;--red2:light-dark(#b71c1c,#ef5350);--redsoft:light-dark(#fdecec,#3a1c1c);--green:light-dark(#2e7d4f,#5cbf83);--greensoft:light-dark(#e6f3ea,#173323);--gold:light-dark(#8a5a00,#e8b85a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+:root{padding:env(safe-area-inset-top,0px) 0 0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+button,input,textarea,select{font:inherit;color:inherit}
+header{background:var(--red);color:#fff;text-align:center;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 18px) max(5vw,16px) 20px;border-radius:0 0 22px 22px;box-shadow:0 2px 6px rgba(0,0,0,.15);position:relative}
+header h1{font:700 clamp(30px,8vw,40px)/1.05 'Mountains of Christmas',cursive;margin:0;letter-spacing:.01em}
+header h1 span{color:#f4a6a6;font-size:.7em;vertical-align:.1em}
+.pill{display:inline-block;margin-top:8px;padding:5px 16px;border-radius:99px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18);font-weight:800;font-size:17px}
+.hbtn{position:absolute;right:max(3vw,10px);top:calc(env(safe-area-inset-top,0px) + 14px);background:none;border:0;color:#fff;opacity:.8;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.hbtn:hover{opacity:1;background:rgba(0,0,0,.15)}
+main{max-width:560px;margin:0 auto;padding:18px max(5vw,16px,env(safe-area-inset-left,0px)) 24px}
+h2{font-size:18px;margin:22px 4px 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.card h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:17px;color:var(--red2);font-weight:800}
+.empty{color:var(--mute);font-style:italic;text-align:center;padding:18px 8px;font-size:15px}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.row:first-child{border-top:0}
+.row .t{flex:1;font-weight:700}
+.row .s{color:var(--mute);font-size:14px;font-weight:400;display:block}
+.chk{appearance:none;width:26px;height:26px;border:2px solid var(--line);border-radius:8px;flex:none;cursor:pointer;display:grid;place-items:center;background:var(--card)}
+.chk:checked{background:var(--green);border-color:var(--green)}
+.chk:checked::after{content:'';width:7px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.done .t{text-decoration:line-through;color:var(--mute)}
+.day{display:grid;grid-template-columns:58px 1fr;gap:12px;margin-bottom:12px}
+.date{text-align:center;padding-top:6px}
+.date b{display:block;font-size:28px;line-height:1;font-weight:800;color:var(--red2)}
+.date small{display:block;font-size:13px;color:var(--mute);font-weight:700}
+.day.past{opacity:.5}
+.day.today .date b{background:var(--red);color:#fff;border-radius:12px;padding:6px 0}
+.ev{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red2);border-radius:12px;padding:9px 12px;margin-bottom:6px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.ev.middag{border-left-color:var(--gold)}
+.ev.oppg{border-left-color:var(--green)}
+.ev .t{flex:1;font-weight:700}
+.ev .s{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--redsoft);color:var(--red2);white-space:nowrap}
+.tag.middag{background:light-dark(#fbf1dc,#3a2c10);color:var(--gold)}
+.tag.oppg{background:var(--greensoft);color:var(--green)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.sum>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font-size:22px;font-weight:800;white-space:nowrap}
+.sum span{font-size:13px;color:var(--mute);font-weight:700}
+.bar{height:6px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.pcard{margin-bottom:12px}
+.phead{display:flex;justify-content:space-between;align-items:baseline;cursor:pointer;font-size:18px;margin-bottom:4px}
+.gift{border-top:1px solid var(--line);padding:10px 0 4px}
+.gtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;cursor:pointer;margin-bottom:8px}
+.ibtn{background:none;border:0;color:var(--mute);opacity:.6;cursor:pointer;width:36px;height:36px;margin:-8px -8px 0 0;flex:none;border-radius:10px}
+.ibtn svg{width:18px;height:18px}
+.ibtn.sure{opacity:1;color:#fff;background:var(--red)}
+.status{width:100%;display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:800;font-size:14px;cursor:pointer;min-height:40px;background:light-dark(#f1f1ef,#2a2524);color:light-dark(#555,#cfc6c2)}
+.status svg{width:18px;height:18px}
+.status.kjopt{background:light-dark(#fff3c4,#3a3010);color:light-dark(#8a5a00,#f0c766)}
+.status.pakket{background:light-dark(#dcf7e6,#173323);color:var(--green)}
+.addg{text-decoration:none;color:var(--red2);padding:8px 0 0}
+.who{display:flex;justify-content:space-between;align-items:baseline;margin:16px 4px 6px;font-weight:800}
+.who span{font-size:14px;color:var(--mute);font-weight:700}
+.price{font-weight:800;color:var(--gold);white-space:nowrap}
+.addrow{display:flex;gap:10px;margin-bottom:14px}
+.addrow input{flex:1}
+.addrow .btn{font-size:24px;width:52px;padding:0}
+input,textarea,select{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--red2);outline-offset:-1px}
+.btn{white-space:nowrap;border:0;border-radius:12px;padding:11px 16px;font-weight:800;cursor:pointer;background:var(--red);color:#fff;min-height:44px}
+.btn.g{background:var(--green)}
+.btn.ghost{background:var(--redsoft);color:var(--red2)}
+.btn.plain{background:none;color:var(--mute);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.linkbtn{background:none;border:0;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer;padding:8px;text-decoration:underline}
+.note{background:light-dark(#fff7e0,#2e2610);border:1px solid light-dark(#f1dfa6,#4a3d18);border-radius:12px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{flex:1;max-width:140px;background:none;border:0;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:var(--mute);cursor:pointer}
+nav button.on{color:var(--red2)}
+nav button.on svg{fill:var(--redsoft)}
+nav svg{width:24px;height:24px}
+.fab{position:fixed;right:max(5vw,16px);bottom:calc(78px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;background:#d32f2f;color:#fff;font-size:32px;line-height:1;box-shadow:0 4px 12px rgba(183,28,28,.4);cursor:pointer;z-index:6}
+.fab[hidden]{display:none}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet>form,.sheet>div{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px max(5vw,16px) calc(18px + env(safe-area-inset-bottom,0px));max-height:90svh;overflow:auto}
+.sheet h3{margin:0 0 12px;font-size:20px}
+.f{display:grid;gap:4px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 6px;font-weight:700;cursor:pointer;min-height:42px}
+.seg button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.acts{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap}
+.acts .btn{flex:1}
+.cb{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);margin:4px 0 10px}
+.muted{color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:no-preference){.sheet>form,.sheet>div{animation:up .18s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>❄</span> Juleplanleggeren <span>❄</span></h1>
+  <div class="pill" id="count">…</div>
+  <button class="hbtn" id="menuBtn" aria-label="Sikkerhetskopi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></button>
+</header>
+<main id="main"></main>
+<button class="fab" id="fab" aria-label="Legg til">+</button>
+<nav id="nav"></nav>
+<div id="sheetHost"></div>
+
+<script>
+{
+const KEY='juleplanleggeren.v1';
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=iso(new Date());
+const yr=new Date().getFullYear();
+const dt=s=>new Date(s+'T12:00:00');
+const kr=n=>(Math.round(n)||0).toLocaleString('nb-NO')+' kr';
+const wd=s=>dt(s).toLocaleDateString('nb-NO',{weekday:'short'}).replace('.','');
+const mon=s=>dt(s).toLocaleDateString('nb-NO',{month:'short'}).replace('.','');
+const longDate=s=>dt(s).toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'});
+
+function sample(){
+  const d=(m,day)=>yr+'-'+pad(m)+'-'+pad(day);
+  return {sample:true,
+    fixed:[{id:uid(),title:'Tenne adventslys',when:'Hver søndag i advent'},{id:uid(),title:'Åpne julekalender',when:'Hver morgen 1.–24. des'}],
+    events:[
+      {id:uid(),type:'arrangement',title:'Julebord jobb',date:d(12,5),time:'19:00',place:'Hotellet i sentrum',note:'Mørk dress'},
+      {id:uid(),type:'middag',title:'Lille julaften',date:d(12,23),time:'17:00',place:'Hjemme',menu:'Risgrøt med mandel',guests:'Mor, far'},
+      {id:uid(),type:'middag',title:'Julaften',date:d(12,24),time:'17:00',place:'Hjemme',menu:'Ribbe, medisterkaker, surkål, riskrem',guests:'Hele familien (8 stk)'},
+      {id:uid(),type:'arrangement',title:'Julegrantenning',date:d(12,1),time:'18:00',place:'Torget',note:''}],
+    tasks:[
+      {id:uid(),title:'Hente juletre',due:d(12,20),done:false},
+      {id:uid(),title:'Sende julekort',due:d(12,10),done:false},
+      {id:uid(),title:'Henge opp julelys ute',due:d(12,1),done:true},
+      {id:uid(),title:'Bestille ribbe hos slakter',due:d(12,15),done:false}],
+    people:[{id:'p1',name:'Mor'},{id:'p2',name:'Far'},{id:'p3',name:'Bestemor'},{id:'p4',name:'Søster'}],
+    gifts:[
+      {id:uid(),pid:'p1',idea:'Ullpledd',price:900,status:'pakket'},
+      {id:uid(),pid:'p1',idea:'Bok',price:350,status:'planlagt'},
+      {id:uid(),pid:'p2',idea:'Hodelykt',price:600,status:'kjopt'},
+      {id:uid(),pid:'p3',idea:'Ullsokker og sjokolade',price:300,status:'planlagt'}],
+    shop:[{id:uid(),name:'Ribbe 4 kg',done:false},{id:uid(),name:'Surkål',done:false},{id:uid(),name:'Mandler',done:true},{id:uid(),name:'Julebrus',done:false}]};
+}
+const LISTS=['fixed','events','tasks','people','gifts','shop'];
+const blank=()=>({sample:false,fixed:[],events:[],tasks:[],people:[],gifts:[],shop:[]});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S=sample();
+for(const k of LISTS)if(!Array.isArray(S[k]))S[k]=[];
+let storageOk=true;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storageOk=false}render()}
+
+const IC={
+  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  task:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+  check:'<path d="M5 12l5 5 9-10"/>',
+  pkg:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  cart:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/>'};
+const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const TABS=[['tid','Tidslinje','cal'],['gaver','Gaveliste','gift'],['oppg','Oppgaver','task'],['handle','Handleliste','cart']];
+let tab='tid';
+try{tab=localStorage.getItem(KEY+'.tab')||'tid'}catch(e){}
+if(!TABS.some(t=>t[0]===tab))tab='tid';
+
+function countdown(){
+  const now=dt(today),xmas=new Date(yr,11,24,12);
+  const n=Math.round((xmas-now)/864e5);
+  return n>1?n+' dager igjen til jul':n===1?'1 dag igjen til jul':n===0?'God jul! 🎄':'God jul og godt nytt år!';
+}
+
+function sampleNote(){return S.sample?'<div class="note"><span>Dette er eksempeldata, så du ser hvordan det virker.</span><button class="btn ghost" data-act="clear">Tøm alt</button></div>':''}
+function storeNote(){return storageOk?'':'<div class="note">Kunne ikke lagre på denne enheten. Endringer forsvinner når siden lukkes.</div>'}
+
+function viewTid(){
+  const fx=S.fixed.length?S.fixed.map(f=>`<div class="row" data-edit="fixed" data-id="${f.id}"><span class="t">${esc(f.title)}<span class="s">${esc(f.when)}</span></span></div>`).join(''):'<div class="empty">Ingen faste aktiviteter ennå.</div>';
+  const items=[...S.events.filter(e=>e.date).map(e=>({k:'ev',d:e.date,tm:e.time||'',o:e})),...S.tasks.filter(t=>t.due).map(t=>({k:'task',d:t.due,tm:'99',o:t}))].sort((a,b)=>(a.d+a.tm).localeCompare(b.d+b.tm));
+  const days={};items.forEach(i=>(days[i.d]=days[i.d]||[]).push(i));
+  const cal=Object.keys(days).length?Object.entries(days).map(([d,list])=>`<div class="day${d<today?' past':''}${d===today?' today':''}"><div class="date"><small>${esc(wd(d))}</small><b>${dt(d).getDate()}</b><small>${esc(mon(d))}</small></div><div>${list.map(i=>{
+      if(i.k==='task'){const t=i.o;return `<div class="ev oppg${t.done?' done':''}" data-edit="tasks" data-id="${t.id}"><input type="checkbox" class="chk" data-tog="tasks" data-id="${t.id}"${t.done?' checked':''} aria-label="Ferdig"><span class="t">${esc(t.title)}<span class="s">Frist</span></span><span class="tag oppg">Oppgave</span></div>`}
+      const e=i.o,sub=[e.time,e.place].filter(Boolean).join(' · '),extra=e.type==='middag'?[e.menu,e.guests&&'Gjester: '+e.guests].filter(Boolean).join(' — '):e.note;
+      return `<div class="ev ${e.type}" data-edit="events" data-id="${e.id}"><span class="t">${esc(e.title)}${sub?`<span class="s">${esc(sub)}</span>`:''}${extra?`<span class="s">${esc(extra)}</span>`:''}</span><span class="tag ${e.type}">${e.type==='middag'?'Middag':'Arrangement'}</span></div>`}).join('')}</div></div>`).join(''):'<div class="empty">Ingen planlagte hendelser.</div>';
+  return sampleNote()+`<div class="card"><h3>${svg(IC.cal).replace('<svg','<svg width="20" height="20"')} Faste aktiviteter</h3>${fx}</div><h2>Kalender</h2>`+cal;
+}
+
+const ST={planlagt:['Planlagt','clock'],kjopt:['Kjøpt','check'],pakket:['Pakket','pkg']};
+const NEXT={planlagt:'kjopt',kjopt:'pakket',pakket:'planlagt'};
+function viewGaver(){
+  if(!S.people.length)return sampleNote()+'<div class="empty" style="padding-top:40px">Du har ikke lagt til noen personer ennå.<br>Trykk + for å legge til hvem du skal kjøpe gave til.</div>';
+  const G=S.gifts,tot=G.reduce((a,g)=>a+(+g.price||0),0),nk=G.filter(g=>g.status!=='planlagt').length,np=G.filter(g=>g.status==='pakket').length;
+  const without=S.people.filter(p=>!G.some(g=>g.pid===p.id)).length;
+  const head=`<div class="sum"><div><span>Personer</span><b>${S.people.length}</b><span>${without?without+' uten gave':'alle har gave'}</span></div><div><span>Kjøpt</span><b>${nk}/${G.length}</b><div class="bar"><i style="width:${G.length?nk/G.length*100:0}%"></i></div></div><div><span>Budsjett</span><b>${kr(tot)}</b><span>${np} pakket</span></div></div>`;
+  const ppl=[...S.people].sort((a,b)=>a.name.localeCompare(b.name,'nb'));
+  return sampleNote()+head+ppl.map(p=>{const gs=G.filter(g=>g.pid===p.id);const sum=gs.reduce((a,g)=>a+(+g.price||0),0);
+    return `<div class="card pcard"><div class="phead" data-edit="people" data-id="${p.id}"><b>${esc(p.name)}</b>${sum?`<span class="price">${kr(sum)}</span>`:''}</div>${gs.length?gs.map(g=>{const st=ST[g.status]||ST.planlagt;return `<div class="gift"><div class="gtop" data-edit="gifts" data-id="${g.id}"><span>${esc(g.idea)}${g.price?` <span class="price">· ${kr(g.price)}</span>`:''}</span><button class="ibtn" data-delg="${g.id}" aria-label="Slett gave">${svg(IC.trash)}</button></div><button class="status ${g.status||'planlagt'}" data-status="${g.id}"><span>Status: ${st[0]}</span>${svg(IC[st[1]])}</button></div>`}).join(''):'<div class="muted" style="font-style:italic;padding:4px 0">Ingen gave ennå</div>'}<button class="linkbtn addg" data-addgift="${p.id}">+ Legg til gave</button></div>`}).join('');
+}
+
+function viewOppg(){
+  const list=[...S.tasks].sort((a,b)=>(a.done-b.done)||((a.due||'9999').localeCompare(b.due||'9999')));
+  const left=S.tasks.filter(t=>!t.done).length;
+  const body=list.length?'<div class="card">'+list.map(t=>{const late=t.due&&t.due<today&&!t.done;return `<div class="row${t.done?' done':''}" data-edit="tasks" data-id="${t.id}"><input type="checkbox" class="chk" data-tog="tasks" data-id="${t.id}"${t.done?' checked':''} aria-label="Ferdig"><span class="t">${esc(t.title)}${t.due?`<span class="s" style="${late?'color:var(--red2);font-weight:700':''}">${late?'Forfalt · ':'Frist '}${esc(longDate(t.due))}</span>`:''}</span></div>`}).join('')+'</div>':'<div class="empty">Ingen oppgaver ennå.</div>';
+  return sampleNote()+`<h2 style="margin-top:4px">Oppgaver <span class="muted">${left} igjen</span></h2>`+body;
+}
+
+function viewHandle(){
+  const list=[...S.shop].sort((a,b)=>a.done-b.done);
+  const any=S.shop.some(s=>s.done);
+  return sampleNote()+`<h2 style="margin-top:4px">Innkjøpsliste</h2><form class="addrow" id="shopForm"><input id="shopIn" placeholder="Legg til vare (f.eks. Ribbe)…" autocomplete="off"><button class="btn g" aria-label="Legg til">+</button></form><div class="card">${list.length?list.map(s=>`<div class="row${s.done?' done':''}" data-tog="shop" data-id="${s.id}"><input type="checkbox" class="chk" data-tog="shop" data-id="${s.id}"${s.done?' checked':''} aria-label="Handlet"><span class="t">${esc(s.name)}</span><button class="linkbtn" data-del="shop" data-id="${s.id}" aria-label="Fjern">✕</button></div>`).join(''):'<div class="empty">Lista er tom!</div>'}</div>${any?'<div style="text-align:center;margin-top:8px"><button class="linkbtn" data-act="clearShop">Fjern avkryssede varer</button></div>':''}`;
+}
+
+const VIEWS={tid:viewTid,gaver:viewGaver,oppg:viewOppg,handle:viewHandle};
+const $=id=>document.getElementById(id);
+function render(){
+  $('count').textContent=countdown();
+  $('nav').innerHTML=TABS.map(([k,l,i])=>`<button data-tab="${k}" class="${k===tab?'on':''}">${svg(IC[i])}${l}</button>`).join('');
+  $('main').innerHTML=storeNote()+VIEWS[tab]();
+  $('fab').hidden=tab==='handle';
+}
+
+// Skjema
+const FORMS={
+  events:o=>`<div class="seg" id="typeSeg"><button type="button" data-ty="middag" class="${o.type==='middag'?'on':''}">Middag</button><button type="button" data-ty="arrangement" class="${o.type!=='middag'?'on':''}">Arrangement</button></div>
+    <label class="f">Tittel<input name="title" required value="${esc(o.title)}" placeholder="${o.type==='middag'?'F.eks. Julaften':'F.eks. Julebord'}"></label>
+    <div class="two"><label class="f">Dato<input type="date" name="date" required value="${esc(o.date)}"></label><label class="f">Klokkeslett<input type="time" name="time" value="${esc(o.time)}"></label></div>
+    <label class="f">Sted<input name="place" value="${esc(o.place)}"></label>
+    <div data-only="middag"${o.type==='middag'?'':' hidden'}><label class="f">Meny<textarea name="menu" rows="2">${esc(o.menu)}</textarea></label><label class="f">Gjester<input name="guests" value="${esc(o.guests)}"></label></div>
+    <div data-only="arrangement"${o.type==='middag'?' hidden':''}><label class="f">Notat<input name="note" value="${esc(o.note)}"></label></div>`,
+  fixed:o=>`<label class="f">Aktivitet<input name="title" required value="${esc(o.title)}" placeholder="F.eks. Tenne adventslys"></label><label class="f">Når<input name="when" value="${esc(o.when)}" placeholder="F.eks. Hver søndag i advent"></label>`,
+  tasks:o=>`<label class="f">Oppgave<input name="title" required value="${esc(o.title)}" placeholder="F.eks. Hente juletre"></label><label class="f">Frist<input type="date" name="due" value="${esc(o.due)}"></label><label class="cb"><input type="checkbox" class="chk" name="done"${o.done?' checked':''}> Ferdig</label>`,
+  people:o=>`<label class="f">Navn<input name="name" required value="${esc(o.name)}" placeholder="Eks. Bestemor"></label>`,
+  gifts:o=>`<label class="f">Hvem er gaven til?<input name="who" required value="${esc(o.who)}" list="whoList" placeholder="Eks. Bestemor" autocomplete="off"></label><datalist id="whoList">${S.people.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist><label class="f">Gaveidé<textarea name="idea" rows="3" required placeholder="Eks. Ullsokker og sjokolade">${esc(o.idea)}</textarea></label><label class="f">Pris (kr, valgfritt)<input type="number" inputmode="numeric" min="0" name="price" value="${esc(o.price)}"></label>`};
+const TITLES={events:'hendelse',fixed:'fast aktivitet',tasks:'oppgave',gifts:'gave',people:'person'};
+
+function openSheet(kind,id,preset){
+  const existing=id?S[kind].find(x=>x.id===id):null;
+  const o=existing?{...existing}:{type:'middag',...preset};
+  if(kind==='gifts'&&o.pid){const p=S.people.find(x=>x.id===o.pid);o.who=p?p.name:''}
+  const pick=!existing&&tab==='tid';
+  const pickG=!existing&&tab==='gaver'&&!(preset&&preset.pid);
+  const kindSeg=pickG?`<div class="seg" id="kindSeg"><button type="button" data-k="people" class="${kind==='people'?'on':''}">Ny person</button><button type="button" data-k="gifts" class="${kind==='gifts'?'on':''}">Ny gave</button></div>`:pick?`<div class="seg" id="kindSeg"><button type="button" data-k="events" class="${kind==='events'?'on':''}">Middag / arrangement</button><button type="button" data-k="tasks" class="${kind==='tasks'?'on':''}">Oppgave</button><button type="button" data-k="fixed" class="${kind==='fixed'?'on':''}">Fast aktivitet</button></div>`:'';
+  $('sheetHost').innerHTML=`<div class="sheet" id="sheet"><form id="frm" novalidate><h3>${existing?'Endre':'Ny'} ${TITLES[kind]}</h3>${kindSeg}${FORMS[kind](o)}<div class="acts">${existing?'<button type="button" class="btn plain" id="delBtn">Slett</button>':''}<button type="button" class="btn plain" id="cancel">Avbryt</button><button class="btn">Lagre</button></div></form></div>`;
+  const frm=$('frm');
+  let type=o.type;
+  $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+  $('cancel').onclick=close;
+  const ks=$('kindSeg');if(ks)ks.onclick=e=>{const b=e.target.closest('[data-k]');if(b)openSheet(b.dataset.k,null,{type})};
+  const ts=$('typeSeg');if(ts)ts.onclick=e=>{const b=e.target.closest('[data-ty]');if(!b)return;type=b.dataset.ty;ts.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));frm.querySelectorAll('[data-only]').forEach(d=>d.hidden=d.dataset.only!==type)};
+  const del=$('delBtn');if(del)del.onclick=()=>{if(del.dataset.sure){S[kind]=S[kind].filter(x=>x.id!==id);if(kind==='people')S.gifts=S.gifts.filter(g=>g.pid!==id);close();save()}else{del.dataset.sure=1;del.textContent=kind==='people'&&S.gifts.some(g=>g.pid===id)?'Bekreft (sletter også gavene)':'Bekreft sletting';del.className='btn';}};
+  frm.onsubmit=e=>{e.preventDefault();
+    const bad=[...frm.querySelectorAll('[required]')].find(i=>!i.value.trim()&&!i.closest('[hidden]'));
+    if(bad){bad.focus();bad.style.outline='2px solid var(--red2)';return}
+    const fd=new FormData(frm),r={id:existing?existing.id:uid()};
+    for(const [k,v] of fd.entries())r[k]=typeof v==='string'?v.trim():v;
+    if(kind==='events')r.type=type;
+    if(kind==='tasks')r.done=!!fd.get('done');
+    if(kind==='gifts'){r.price=r.price===''?'':+r.price;r.status=existing?existing.status:'planlagt';
+      let p=S.people.find(x=>x.name.toLowerCase()===r.who.toLowerCase());
+      if(!p){p={id:uid(),name:r.who};S.people.push(p)}
+      r.pid=p.id;delete r.who}
+    if(kind==='people'&&!existing&&S.people.some(x=>x.name.toLowerCase()===r.name.toLowerCase())){close();return}
+    if(existing)S[kind]=S[kind].map(x=>x.id===id?r:x);else S[kind].push(r);
+    close();save()};
+  setTimeout(()=>{const f=frm.querySelector('input:not([type=checkbox])');if(f&&!existing)f.focus()},50);
+}
+function close(){$('sheetHost').innerHTML=''}
+
+function openBackup(){
+  $('sheetHost').innerHTML=`<div class="sheet" id="sheet"><div><h3>Sikkerhetskopi</h3><p class="muted">Data ligger kun i denne nettleseren på denne telefonen. Kopier teksten under og lagre den (f.eks. i Notater) for å ta vare på den, eller lim inn en tidligere kopi for å gjenopprette.</p><textarea id="bk" rows="6" style="font-size:13px;font-family:ui-monospace,monospace">${esc(JSON.stringify(S))}</textarea><p class="muted" id="bkMsg" style="min-height:1.4em"></p><div class="acts"><button class="btn g" id="cp">Kopier</button><button class="btn ghost" id="imp">Gjenopprett fra tekst</button></div><div class="acts"><button class="btn plain" id="wipe">Slett alle data</button><button class="btn plain" id="cancel">Lukk</button></div></div></div>`;
+  const msg=t=>$('bkMsg').textContent=t;
+  $('sheet').onclick=e=>{if(e.target.id==='sheet')close()};
+  $('cancel').onclick=close;
+  $('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('bk').value);msg('Kopiert.')}catch(e){$('bk').select();msg('Kunne ikke kopiere automatisk. Teksten er markert, kopier manuelt.')}};
+  $('imp').onclick=()=>{try{const d=JSON.parse($('bk').value);if(!d||typeof d!=='object')throw 0;const n=blank();for(const k of LISTS)n[k]=Array.isArray(d[k])?d[k]:[];S=n;close();save()}catch(e){msg('Teksten er ikke en gyldig sikkerhetskopi.')}};
+  const w=$('wipe');w.onclick=()=>{if(w.dataset.sure){S=blank();close();save()}else{w.dataset.sure=1;w.textContent='Bekreft: slett alt';w.className='btn'}};
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target;
+  const tb=t.closest('[data-tab]');if(tb){tab=tb.dataset.tab;try{localStorage.setItem(KEY+'.tab',tab)}catch(x){}render();scrollTo(0,0);return}
+  const dl=t.closest('[data-del]');if(dl){S[dl.dataset.del]=S[dl.dataset.del].filter(x=>x.id!==dl.dataset.id);save();return}
+  const stb=t.closest('[data-status]');if(stb){const g=S.gifts.find(x=>x.id===stb.dataset.status);if(g){g.status=NEXT[g.status]||'kjopt';save()}return}
+  const dg=t.closest('[data-delg]');if(dg){if(dg.classList.contains('sure')){S.gifts=S.gifts.filter(x=>x.id!==dg.dataset.delg);save()}else{document.querySelectorAll('.ibtn.sure').forEach(x=>x.classList.remove('sure'));dg.classList.add('sure');dg.setAttribute('aria-label','Trykk igjen for å slette')}return}
+  const ag=t.closest('[data-addgift]');if(ag){openSheet('gifts',null,{pid:ag.dataset.addgift});return}
+  const tg=t.closest('[data-tog]');if(tg&&(t.matches('.chk')||tg.dataset.tog==='shop')){const it=S[tg.dataset.tog].find(x=>x.id===tg.dataset.id);if(it){it.done=!it.done;save()}return}
+  const ac=t.closest('[data-act]');
+  if(ac&&ac.dataset.act==='clear'){S=blank();save();return}
+  if(ac&&ac.dataset.act==='clearShop'){S.shop=S.shop.filter(s=>!s.done);save();return}
+  const ed=t.closest('[data-edit]');if(ed&&!t.closest('#sheetHost')){openSheet(ed.dataset.edit,ed.dataset.id);return}
+});
+document.addEventListener('submit',e=>{if(e.target.id!=='shopForm')return;e.preventDefault();const v=$('shopIn').value.trim();if(!v)return;S.shop.push({id:uid(),name:v,done:false});save();$('shopIn').focus()});
+$('fab').onclick=()=>openSheet(tab==='gaver'?(S.people.length?'gifts':'people'):tab==='oppg'?'tasks':'events');
+$('menuBtn').onclick=openBackup;
+render();
+}
+</script>
+</body>
+</html>
